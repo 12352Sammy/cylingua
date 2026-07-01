@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}Cylingua - Speak Cybersecurity Simply{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="text-center py-20 px-4">
+    <h1 class="text-5xl md:text-6xl font-bold text-cyan-500 mb-6 fade-in">
+        Speak Cybersecurity. Simply.
+    </h1>
+    <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto fade-in">
+        Translate complex cybersecurity jargon into plain English. Understand incident reports. Test your knowledge.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in">
+        <a href="/translator" class="bg-cyan-500 hover:bg-cyan-600 text-navy-900 font-bold py-3 px-8 rounded-lg transition-colors shadow-lg">
+            Start Translating
+        </a>
+        <a href="/quiz" class="bg-navy-700 hover:bg-navy-600 text-cyan-400 font-bold py-3 px-8 rounded-lg transition-colors border border-cyan-500/30">
+            Take the Quiz
+        </a>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-16 px-4">
+    <div class="container mx-auto">
+        <h2 class="text-3xl md:text-4xl font-bold text-center text-cyan-500 mb-12">
+            Everything You Need to Understand Cybersecurity
+        </h2>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Feature 1: Jargon Translator -->
+            <div class="bg-navy-800 p-6 rounded-lg border border-cyan-500/20 hover:border-cyan-500/40 transition-all hover:shadow-lg hover:shadow-cyan-500/10 fade-in">
+                <div class="text-cyan-500 mb-4">
+                    <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-cyan-400 mb-3">Jargon Translator</h3>
+                <p class="text-gray-300 mb-4">
+                    Type any cybersecurity term and get a simple definition, real-world analogy, severity level, and what to do about it.
+                </p>
+                <a href="/translator" class="text-cyan-500 hover:text-cyan-400 font-semibold inline-flex items-center">
+                    Try it now 
+                    <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Feature 2: Incident Report Translator -->
+            <div class="bg-navy-800 p-6 rounded-lg border border-cyan-500/20 hover:border-cyan-500/40 transition-all hover:shadow-lg hover:shadow-cyan-500/10 fade-in">
+                <div class="text-cyan-500 mb-4">
+                    <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-cyan-400 mb-3">Incident Report Translator</h3>
+                <p class="text-gray-300 mb-4">
+                    Paste a technical security incident report and get a plain English summary with business impact and action steps.
+                </p>
+                <a href="/incident" class="text-cyan-500 hover:text-cyan-400 font-semibold inline-flex items-center">
+                    Translate a report
+                    <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Feature 3: Phishing Quiz -->
+            <div class="bg-navy-800 p-6 rounded-lg border border-cyan-500/20 hover:border-cyan-500/40 transition-all hover:shadow-lg hover:shadow-cyan-500/10 fade-in">
+                <div class="text-cyan-500 mb-4">
+                    <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-cyan-400 mb-3">Phishing Awareness Quiz</h3>
+                <p class="text-gray-300 mb-4">
+                    Test your ability to recognize phishing emails, suspicious links, and social engineering attempts with interactive quizzes.
+                </p>
+                <a href="/quiz" class="text-cyan-500 hover:text-cyan-400 font-semibold inline-flex items-center">
+                    Start quiz
+                    <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="py-16 px-4 bg-navy-800/50">
+    <div class="container mx-auto">
+        <h2 class="text-3xl md:text-4xl font-bold text-center text-cyan-500 mb-12">
+            How Cylingua Works
+        </h2>
+        
+        <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <div class="text-center fade-in">
+                <div class="bg-cyan-500/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-2xl font-bold text-cyan-500">1</span>
+                </div>
+                <h3 class="text-xl font-bold text-cyan-400 mb-2">Choose Your Tool</h3>
+                <p class="text-gray-300">
+                    Select from our jargon translator, incident report translator, or phishing awareness quiz.
+                </p>
+            </div>
+
+            <div class="text-center fade-in">
+                <div class="bg-cyan-500/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-2xl font-bold text-cyan-500">2</span>
+                </div>
+                <h3 class="text-xl font-bold text-cyan-400 mb-2">Input Your Content</h3>
+                <p class="text-gray-300">
+                    Type a cybersecurity term, paste an incident report, or start a quiz - it's that simple.
+                </p>
+            </div>
+
+            <div class="text-center fade-in">
+                <div class="bg-cyan-500/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-2xl font-bold text-cyan-500">3</span>
+                </div>
+                <h3 class="text-xl font-bold text-cyan-400 mb-2">Get Clear Results</h3>
+                <p class="text-gray-300">
+                    Receive plain English explanations, actionable insights, and practical guidance instantly.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-20 px-4">
+    <div class="container mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-bold text-cyan-500 mb-6">
+            Ready to Speak Cybersecurity?
+        </h2>
+        <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+            Join thousands of non-technical employees who are now confident understanding cybersecurity concepts.
+        </p>
+        <a href="/translator" class="inline-block bg-cyan-500 hover:bg-cyan-600 text-navy-900 font-bold py-4 px-10 rounded-lg transition-colors shadow-lg text-lg">
+            Get Started Free
+        </a>
+    </div>
+</section>
+{% endblock %}

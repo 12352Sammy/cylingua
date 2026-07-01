@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Phishing Awareness Quiz - Cylingua{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="text-center mb-12">
+        <h1 class="text-4xl md:text-5xl font-bold text-cyan-500 mb-4 fade-in">
+            Phishing Awareness Quiz
+        </h1>
+        <p class="text-xl text-gray-300 fade-in">
+            Test your ability to recognize phishing emails, suspicious links, and social engineering.
+        </p>
+    </div>
+
+    <!-- Generate Quiz Button (Initial State) -->
+    <div id="start-quiz" class="text-center fade-in">
+        <button 
+            id="generate-quiz-btn"
+            class="bg-cyan-500 hover:bg-cyan-600 text-navy-900 font-bold py-4 px-10 rounded-lg transition-colors shadow-lg text-lg flex items-center justify-center mx-auto"
+        >
+            <span id="btn-text">Generate New Quiz</span>
+            <div id="btn-spinner" class="spinner hidden ml-3" style="width: 20px; height: 20px; border-width: 2px;"></div>
+        </button>
+    </div>
+
+    <!-- Error Message -->
+    <div id="error-message" class="hidden bg-red-500/10 border border-red-500/50 text-red-400 px-4 py-3 rounded-lg mb-8 fade-in">
+        <p id="error-text"></p>
+    </div>
+
+    <!-- Quiz Container -->
+    <div id="quiz-container" class="hidden space-y-6">
+        <!-- Questions will be dynamically inserted here -->
+    </div>
+
+    <!-- Submit Button -->
+    <div id="submit-container" class="hidden text-center mt-8 fade-in">
+        <button 
+            id="submit-quiz-btn"
+            class="bg-cyan-500 hover:bg-cyan-600 text-navy-900 font-bold py-3 px-10 rounded-lg transition-colors shadow-lg text-lg"
+        >
+            Submit Answers
+        </button>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="hidden flex justify-center items-center py-12">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Results Container -->
+    <div id="results-container" class="hidden">
+        <div class="bg-navy-800 p-6 md:p-8 rounded-lg border border-cyan-500/20 fade-in">
+            <h2 class="text-3xl font-bold text-cyan-500 mb-6 text-center">Quiz Results</h2>
+            
+            <!-- Score Display -->
+            <div class="text-center mb-8">
+                <div class="text-6xl font-bold text-cyan-400 mb-2" id="score-display"></div>
+                <p class="text-xl text-gray-300" id="score-message"></p>
+            </div>
+
+            <!-- Detailed Results -->
+            <div id="detailed-results" class="space-y-6">
+                <!-- Results will be dynamically inserted here -->
+            </div>
+
+            <!-- Try Again Button -->
+            <div class="text-center mt-8">
+                <button 
+                    id="new-quiz-btn"
+                    class="bg-cyan-500 hover:bg-cyan-600 text-navy-900 font-bold py-3 px-10 rounded-lg transition-colors shadow-lg text-lg"
+                >
+                    Generate New Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Question Template (hidden, used for cloning) -->
+<template id="question-template">
+    <div class="question-card bg-navy-800 p-6 md:p-8 rounded-lg border border-cyan-500/20 fade-in" data-question-index="">
+        <h3 class="text-xl font-semibold text-cyan-400 mb-4 question-text"></h3>
+        <div class="space-y-3 options-container">
+            <!-- Options will be inserted here -->
+        </div>
+    </div>
+</template>
+
+<!-- Option Template (hidden, used for cloning) -->
+<template id="option-template">
+    <label class="option-label flex items-center p-4 bg-navy-900/50 rounded-lg border border-cyan-500/20 cursor-pointer hover:border-cyan-500/40 transition-all">
+        <input type="radio" name="question-" class="option-radio mr-3 w-5 h-5 text-cyan-500" value="">
+        <span class="option-text text-gray-300"></span>
+    </label>
+</template>
+
+<!-- Result Item Template (hidden, used for cloning) -->
+<template id="result-template">
+    <div class="result-item bg-navy-900/50 p-6 rounded-lg border border-cyan-500/20">
+        <div class="flex items-start mb-3">
+            <div class="result-icon mr-3 mt-1"></div>
+            <h4 class="text-lg font-semibold text-cyan-400 flex-1 result-question"></h4>
+        </div>
+        <div class="ml-8 space-y-2">
+            <p class="text-gray-300 result-user-answer"></p>
+            <p class="text-gray-300 result-correct-answer"></p>
+            <p class="text-gray-400 text-sm mt-3 result-explanation"></p>
+        </div>
+    </div>
+</template>
+{% endblock %}

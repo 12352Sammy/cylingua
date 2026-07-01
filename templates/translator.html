@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Jargon Translator - Cylingua{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="text-center mb-12">
+        <h1 class="text-4xl md:text-5xl font-bold text-cyan-500 mb-4 fade-in">
+            Jargon Translator
+        </h1>
+        <p class="text-xl text-gray-300 fade-in">
+            Type any cybersecurity term and get a simple explanation anyone can understand.
+        </p>
+    </div>
+
+    <!-- Search Form -->
+    <div class="bg-navy-800 p-6 md:p-8 rounded-lg border border-cyan-500/20 mb-8 fade-in">
+        <form id="translate-form" class="space-y-4">
+            <div>
+                <label for="term-input" class="block text-cyan-400 font-semibold mb-2">
+                    Cybersecurity Term
+                </label>
+                <input 
+                    type="text" 
+                    id="term-input" 
+                    placeholder="e.g., phishing, zero-day, ransomware, SQL injection..."
+                    class="w-full bg-navy-900 border border-cyan-500/30 rounded-lg px-4 py-3 text-gray-100 placeholder-gray-500 focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20"
+                    required
+                >
+            </div>
+            <button 
+                type="submit" 
+                id="translate-btn"
+                class="w-full bg-cyan-500 hover:bg-cyan-600 text-navy-900 font-bold py-3 px-6 rounded-lg transition-colors shadow-lg flex items-center justify-center"
+            >
+                <span id="btn-text">Translate Term</span>
+                <div id="btn-spinner" class="spinner hidden ml-3" style="width: 20px; height: 20px; border-width: 2px;"></div>
+            </button>
+        </form>
+    </div>
+
+    <!-- Error Message -->
+    <div id="error-message" class="hidden bg-red-500/10 border border-red-500/50 text-red-400 px-4 py-3 rounded-lg mb-8 fade-in">
+        <p id="error-text"></p>
+    </div>
+
+    <!-- Results Card -->
+    <div id="results-card" class="hidden">
+        <div class="bg-navy-800 p-6 md:p-8 rounded-lg border border-cyan-500/20 fade-in">
+            <h2 class="text-2xl font-bold text-cyan-500 mb-6" id="result-term"></h2>
+            
+            <div class="space-y-6">
+                <!-- Definition -->
+                <div>
+                    <h3 class="text-lg font-semibold text-cyan-400 mb-2 flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        Definition
+                    </h3>
+                    <p class="text-gray-300 bg-navy-900/50 p-4 rounded-lg" id="result-definition"></p>
+                </div>
+
+                <!-- Analogy -->
+                <div>
+                    <h3 class="text-lg font-semibold text-cyan-400 mb-2 flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                        Real-World Analogy
+                    </h3>
+                    <p class="text-gray-300 bg-navy-900/50 p-4 rounded-lg" id="result-analogy"></p>
+                </div>
+
+                <!-- Severity -->
+                <div>
+                    <h3 class="text-lg font-semibold text-cyan-400 mb-2 flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                        Severity Level
+                    </h3>
+                    <div class="flex items-center">
+                        <span id="severity-badge" class="px-4 py-2 rounded-lg font-bold text-navy-900"></span>
+                    </div>
+                </div>
+
+                <!-- Action -->
+                <div>
+                    <h3 class="text-lg font-semibold text-cyan-400 mb-2 flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                        </svg>
+                        What Should You Do?
+                    </h3>
+                    <p class="text-gray-300 bg-navy-900/50 p-4 rounded-lg" id="result-action"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="hidden flex justify-center items-center py-12">
+        <div class="spinner"></div>
+    </div>
+</div>
+{% endblock %}

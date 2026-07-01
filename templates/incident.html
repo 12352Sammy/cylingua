@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Incident Report Translator - Cylingua{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="text-center mb-12">
+        <h1 class="text-4xl md:text-5xl font-bold text-cyan-500 mb-4 fade-in">
+            Incident Report Translator
+        </h1>
+        <p class="text-xl text-gray-300 fade-in">
+            Paste a technical security incident report and get a plain English summary everyone can understand.
+        </p>
+    </div>
+
+    <!-- Report Input Form -->
+    <div class="bg-navy-800 p-6 md:p-8 rounded-lg border border-cyan-500/20 mb-8 fade-in">
+        <form id="incident-form" class="space-y-4">
+            <div>
+                <label for="report-input" class="block text-cyan-400 font-semibold mb-2">
+                    Technical Incident Report
+                </label>
+                <textarea 
+                    id="report-input" 
+                    rows="10"
+                    placeholder="Paste your technical security incident report here...
+
+Example:
+'Suspected SQL injection attack detected on web server. Multiple failed login attempts from IP 192.168.1.100. Database access logs show unauthorized queries to customer table. Incident severity: High. Affected systems: Web server DB-01, DB-02.'"
+                    class="w-full bg-navy-900 border border-cyan-500/30 rounded-lg px-4 py-3 text-gray-100 placeholder-gray-500 focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 resize-y"
+                    required
+                ></textarea>
+            </div>
+            <button 
+                type="submit" 
+                id="translate-btn"
+                class="w-full bg-cyan-500 hover:bg-cyan-600 text-navy-900 font-bold py-3 px-6 rounded-lg transition-colors shadow-lg flex items-center justify-center"
+            >
+                <span id="btn-text">Translate Report</span>
+                <div id="btn-spinner" class="spinner hidden ml-3" style="width: 20px; height: 20px; border-width: 2px;"></div>
+            </button>
+        </form>
+    </div>
+
+    <!-- Error Message -->
+    <div id="error-message" class="hidden bg-red-500/10 border border-red-500/50 text-red-400 px-4 py-3 rounded-lg mb-8 fade-in">
+        <p id="error-text"></p>
+    </div>
+
+    <!-- Results Card -->
+    <div id="results-card" class="hidden">
+        <div class="bg-navy-800 p-6 md:p-8 rounded-lg border border-cyan-500/20 fade-in">
+            <h2 class="text-2xl font-bold text-cyan-500 mb-6">Plain English Summary</h2>
+            
+            <div class="space-y-6">
+                <!-- Summary -->
+                <div>
+                    <h3 class="text-lg font-semibold text-cyan-400 mb-2 flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        What Happened
+                    </h3>
+                    <p class="text-gray-300 bg-navy-900/50 p-4 rounded-lg" id="result-summary"></p>
+                </div>
+
+                <!-- Business Impact -->
+                <div>
+                    <h3 class="text-lg font-semibold text-cyan-400 mb-2 flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                        </svg>
+                        Business Impact
+                    </h3>
+                    <p class="text-gray-300 bg-navy-900/50 p-4 rounded-lg" id="result-impact"></p>
+                </div>
+
+                <!-- Action Steps -->
+                <div>
+                    <h3 class="text-lg font-semibold text-cyan-400 mb-2 flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                        </svg>
+                        Action Steps
+                    </h3>
+                    <div class="text-gray-300 bg-navy-900/50 p-4 rounded-lg whitespace-pre-line" id="result-actions"></div>
+                </div>
+
+                <!-- Urgency -->
+                <div>
+                    <h3 class="text-lg font-semibold text-cyan-400 mb-2 flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        Recommended Urgency
+                    </h3>
+                    <div class="flex items-center">
+                        <span id="urgency-badge" class="px-4 py-2 rounded-lg font-bold text-navy-900"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="hidden flex justify-center items-center py-12">
+        <div class="spinner"></div>
+    </div>
+</div>
+{% endblock %}
